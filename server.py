@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from http.cookies import SimpleCookie
 from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parent
-DATABASE_URL=os.environ.get('DATABASE_URL')
+DATABASE_URL=os.environ.get('DATABASE_URL') or os.environ.get('URL_DATABASE')
 DB=Path(os.environ.get('STRIDE_DB',str(ROOT/'stride.sqlite3')))
 SECURE=os.environ.get('STRIDE_SECURE_COOKIE','1' if DATABASE_URL else '0')=='1'
 TTL=30*24*3600
