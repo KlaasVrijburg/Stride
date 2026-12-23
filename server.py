@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
   path=urlparse(self.path).path
   if path=='/healthz':
    try:
-    with connect() as c:c.execute('SELECT 1')
+    # Avoid keeping the external database awake with routine health checks.
     if not (ROOT/'index.html').is_file():raise RuntimeError('Missing frontend')
     self.send_json(200,{'ok':True})
    except Exception:self.send_json(503,{'ok':False})
